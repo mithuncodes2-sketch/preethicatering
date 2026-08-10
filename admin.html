@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preethi Catering - Admin Control Panel</title>
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Dashboard Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-wrapper">
+    <!-- Admin Header -->
+    <header class="admin-header" id="admin-header" style="display: none;">
+      <div class="admin-header-container">
+        <a href="index.html" class="admin-logo">
+          PREETHI CATERING
+          <span>Admin Control Panel</span>
+        </a>
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <span id="firebase-status-badge" style="display:none; font-size:0.72rem; padding:0.3rem 0.75rem; border-radius:20px; font-weight:600; letter-spacing:0.5px;">
+          </span>
+          <button class="admin-logout" id="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login Area -->
+    <div class="login-container" id="login-section">
+      <div class="login-card">
+        <img src="logo.png" alt="Preethi Catering Logo" class="login-logo">
+        <h1 class="login-title">Administrator Login</h1>
+        <p class="login-subtitle">Access Preethi Catering settings and details</p>
+        
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="password">Admin Password</label>
+            <input type="password" id="password" class="form-input" placeholder="Enter password" required autofocus>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1.2rem;">
+            <input type="checkbox" id="remember-me" style="width:16px; height:16px; accent-color:#c59b27; cursor:pointer; flex-shrink:0;">
+            <label for="remember-me" style="font-size:0.84rem; color:rgba(255,255,255,0.5); cursor:pointer; user-select:none;">Remember me for 24 hours</label>
+          </div>
+          <button type="submit" class="login-btn">Log In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Area (Hidden initially) -->
+    <div class="admin-container" id="dashboard-section" style="display: none;">
+      <div class="dashboard-title-bar">
+        <div class="dashboard-title">
+          <h2>Website Management</h2>
+          <p>Update texts, modify contact coordinates, toggle videos, or export configuration files.</p>
+        </div>
+        <button class="btn btn-primary" id="global-save-btn">
+          <i class="fa-solid fa-floppy-disk"></i> Save Preview Changes
+        </button>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Sidebar Navigation Tabs -->
+        <aside class="admin-tabs">
+          <button class="tab-btn active" data-tab="general-tab">
+            <i class="fa-solid fa-circle-info"></i> General Info
+          </button>
+          <button class="tab-btn" data-tab="contact-tab">
+            <i class="fa-solid fa-address-book"></i> Contacts & FSSAI
+          </button>
+          <button class="tab-btn" data-tab="videos-tab">
+            <i class="fa-solid fa-video"></i> Video Catalog
+          </button>
+          <button class="tab-btn" data-tab="photos-tab">
+            <i class="fa-solid fa-image"></i> Photo Gallery
+          </button>
+          <button class="tab-btn" data-tab="events-tab">
+            <i class="fa-solid fa-calendar-days"></i> Upcoming Events
+          </button>
+          <button class="tab-btn" data-tab="menu-tab">
+            <i class="fa-solid fa-utensils"></i> Menu Editor
+          </button>
+          <button class="tab-btn" data-tab="security-tab">
+            <i class="fa-solid fa-shield-halved"></i> Security settings
+          </button>
+          <button class="tab-btn" data-tab="export-tab" style="color: var(--gold); border-top: 1px solid rgba(255,255,255,0.05);">
+            <i class="fa-solid fa-cloud-arrow-down"></i> Export & Deploy
+          </button>
+        </aside>
+
+        <!-- Tab content boxes -->
+        <main class="admin-content">
+          <form id="dashboard-form">
+            
+            <!-- Tab: General Info -->
+            <div class="tab-content active" id="general-tab">
+              <h3>General Information</h3>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="ownerName">Owner/Manager Name</label>
+                  <input type="text" id="ownerName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ownerDegree">Credentials/Degrees</label>
+                  <input type="text" id="ownerDegree" class="form-input" placeholder="e.g. B.Sc., Catering & Hotel Management" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="college">Educational Institution / College</label>
+                <input type="text" id="college" class="form-input" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="experienceFood">Food Industry Experience</label>
+                  <input type="text" id="experienceFood" class="form-input" placeholder="e.g. 17 Years Food Industry Experience" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="experienceCatering">Catering Experience</label>
+                  <input type="text" id="experienceCatering" class="form-input" placeholder="e.g. 10+ Years Catering Experience" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="teamCapacity">Max Handling Capacity</label>
+                <input type="text" id="teamCapacity" class="form-input" placeholder="e.g. 1,000 to 10,000 pax" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="teamDescription">Work Team Description</label>
+                <textarea id="teamDescription" class="form-input textarea-input" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="whyChooseUs">"Why Choose Us" Statement</label>
+                <textarea id="whyChooseUs" class="form-input textarea-input" required></textarea>
+              </div>
+            </div>
+
+            <!-- Tab: Contact Settings -->
+            <div class="tab-content" id="contact-tab">
+              <h3>Contacts & FSSAI Registration</h3>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contactPhone">Primary Contact Phone</label>
+                  <input type="text" id="contactPhone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="whatsappPhone">WhatsApp Phone Number</label>
+                  <input type="text" id="whatsappPhone" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="instagramId">Instagram ID</label>
+                  <input type="text" id="instagramId" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="fssaiNumber">FSSAI License Number</label>
+                  <input type="text" id="fssaiNumber" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="address">Postal/Kitchen Address</label>
+                <textarea id="address" class="form-input textarea-input" style="min-height: 80px;" required></textarea>
+              </div>
+            </div>
+
+            <!-- Tab: Video Management -->
+            <div class="tab-content" id="videos-tab">
+              <h3>Video Gallery Catalog</h3>
+              <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                Upload videos from your <strong>phone or laptop</strong> to the cloud, or add videos already in the <strong>/videos/</strong> folder by typing their filename.
+              </p>
+
+              <!-- Add Video Box -->
+              <div class="admin-add-form">
+                <h4 style="margin-bottom: 1.2rem; color: var(--gold);"><i class="fa-solid fa-film"></i> Add Video to Catalog</h4>
+
+                <!-- Option A: Upload to Cloud -->
+                <div style="margin-bottom: 1rem;">
+                  <label class="form-label" style="margin-bottom: 0.6rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-cloud-arrow-up" style="color:var(--gold);"></i>
+                    Option A &mdash; Upload from Phone / Laptop (stored in cloud)
+                  </label>
+                  <div class="file-upload-area" onclick="document.getElementById('videoFileInput').click()" id="videoUploadZone">
+                    <i class="fa-solid fa-film" style="font-size: 2rem; color: var(--gold); margin-bottom: 0.8rem;"></i>
+                    <p id="videoUploadLabel">Tap to pick a video from your phone or laptop</p>
+                    <span style="font-size:0.78rem; color: rgba(255,255,255,0.35);">MP4, WebM, MOV, 3GP &bull; Auto-uploads to Cloudinary</span>
+                    <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/*" style="display: none;">
+                  </div>
+                  <div id="videoPreviewContainer" style="margin-top: 0.8rem;"></div>
+                </div>
+
+                <!-- OR Divider -->
+                <div style="display:flex; align-items:center; gap:0.8rem; margin: 1.2rem 0;">
+                  <div style="flex:1; height:1px; background:rgba(255,255,255,0.1);"></div>
+                  <span style="font-size:0.8rem; color:var(--text-gray); font-weight:600; letter-spacing:1px;">OR</span>
+                  <div style="flex:1; height:1px; background:rgba(255,255,255,0.1);"></div>
+                </div>
+
+                <!-- Option B: Server filename -->
+                <div style="margin-bottom: 1rem;">
+                  <label class="form-label" style="margin-bottom:0.4rem; display:flex; align-items:center; gap:0.4rem;">
+                    <i class="fa-solid fa-folder-open" style="color:var(--gold);"></i>
+                    Option B &mdash; Filename already in /videos/ folder on server
+                  </label>
+                  <input type="text" id="newVideoFilename" class="form-input" placeholder="e.g. sample.mp4  or  wedding_event.mp4" style="padding: 0.6rem 0.9rem;">
+                  <span style="font-size:0.78rem; color:rgba(255,255,255,0.35); margin-top:0.3rem; display:block;">
+                    Type exact filename &mdash; the file must already exist in your deployed /videos/ folder.
+                  </span>
+                </div>
+
+                <!-- Title -->
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label class="form-label" for="newVideoTitle">Video Display Title</label>
+                  <input type="text" id="newVideoTitle" class="form-input" placeholder="e.g. Grand Wedding Banquet Setup" style="padding: 0.6rem 0.9rem;">
+                </div>
+
+                <!-- Upload Progress -->
+                <div class="upload-progress" id="videoUploadProgress">
+                  <div class="upload-progress-header">
+                    <span class="upload-progress-label" id="videoUploadStatusText">Uploading to cloud...</span>
+                    <span class="upload-progress-pct" id="videoUploadPct">0%</span>
+                  </div>
+                  <div class="upload-progress-track">
+                    <div class="upload-progress-fill" id="videoUploadBar"></div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="add-video-btn" style="padding: 0.7rem 1.8rem; font-size: 0.88rem; margin-top:0.8rem; width:100%;">
+                  <i class="fa-solid fa-circle-plus"></i> Add to Catalog
+                </button>
+              </div>
+
+              <div class="admin-video-list" id="admin-video-list-container">
+                <!-- Video rows injected by admin.js -->
+              </div>
+            </div>
+
+            <!-- Tab: Photo Gallery Management -->
+            <div class="tab-content" id="photos-tab">
+              <h3>Photo Gallery Catalog</h3>
+              <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 2rem;">
+                Upload photos directly from your <strong>phone gallery, camera roll, or laptop</strong>. Files are stored in <strong>Firebase Cloud Storage</strong> — visible on the website immediately for all visitors.
+              </p>
+              
+              <!-- Add Photo Box -->
+              <div class="admin-add-form">
+                <h4 style="margin-bottom: 1rem; color: var(--gold);"><i class="fa-solid fa-cloud-arrow-up"></i> Upload New Photo(s)</h4>
+                <div class="file-upload-area" onclick="document.getElementById('photoFileInput').click()">
+                  <i class="fa-solid fa-images" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                  <p id="photoUploadLabel">Tap to select photos from your phone or laptop</p>
+                  <span style="font-size:0.78rem; color:rgba(255,255,255,0.35);">Supports JPG, PNG, WebP &bull; Select multiple &bull; Auto-uploads to cloud</span>
+                  <input type="file" id="photoFileInput" accept="image/*" multiple style="display: none;">
+                </div>
+                <div id="photoPreviewContainer" class="file-preview-grid"></div>
+
+                <!-- Upload Progress -->
+                <div class="upload-progress" id="photoUploadProgress">
+                  <div class="upload-progress-header">
+                    <span class="upload-progress-label" id="photoUploadStatusText">Uploading to cloud...</span>
+                    <span class="upload-progress-pct" id="photoUploadPct">0%</span>
+                  </div>
+                  <div class="upload-progress-track">
+                    <div class="upload-progress-fill" id="photoUploadBar"></div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem; margin-top:0.8rem;">
+                  <label class="form-label" for="newPhotoTitle">Photo Title (applies to all selected photos)</label>
+                  <input type="text" id="newPhotoTitle" class="form-input" placeholder="e.g. High-end Buffet Decoration" style="padding: 0.6rem 0.8rem;">
+                </div>
+                <!-- Hidden legacy filename field -->
+                <input type="hidden" id="newPhotoFilename" value="">
+                <button type="button" class="btn btn-primary" id="add-photo-btn" style="padding: 0.6rem 1.5rem; font-size: 0.85rem; width:100%;">Upload &amp; Add to Gallery</button>
+              </div>
+
+              <div class="admin-video-list" id="admin-photo-list-container">
+                <!-- Photo rows will be injected here dynamically by admin.js -->
+              </div>
+            </div>
+
+            <!-- Tab: Upcoming Events Management -->
+            <div class="tab-content" id="events-tab">
+              <h3>Upcoming Events & Booked Dates</h3>
+              <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 2rem;">
+                Add or delete scheduled catering bookings and upcoming events to show on the website.
+              </p>
+              
+              <!-- Featured/Highlight Upcoming Event -->
+              <div class="admin-add-form" style="margin-bottom: 2.5rem; border-color: var(--gold); background: rgba(197,155,39,0.02);">
+                <h4 style="margin-bottom: 1rem; color: var(--gold);"><i class="fa-solid fa-star"></i> Highlighted Featured Event</h4>
+                <p style="color: var(--text-gray); font-size: 0.85rem; margin-bottom: 1.5rem;">
+                  Spotlight a specific upcoming show/event. Use description "NONE" to disable the feature.
+                </p>
+                <div class="form-row" style="margin-bottom: 1rem;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="upcomingEventDate">Event Date</label>
+                    <input type="date" id="upcomingEventDate" class="form-input" style="padding: 0.6rem 0.8rem;">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="upcomingEventDesc">Event Description</label>
+                    <input type="text" id="upcomingEventDesc" class="form-input" placeholder="e.g. NONE or Wedding Exhibition Showcase" style="padding: 0.6rem 0.8rem;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Add Event Box -->
+              <div class="admin-add-form">
+                <h4 style="margin-bottom: 1rem; color: var(--gold);"><i class="fa-solid fa-plus"></i> Add New Event Date</h4>
+                <div class="form-row" style="margin-bottom: 1rem;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="newEventDate">Event Date</label>
+                    <input type="date" id="newEventDate" class="form-input" style="padding: 0.6rem 0.8rem;">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="newEventTitle">Event Title / Occasion</label>
+                    <input type="text" id="newEventTitle" class="form-input" placeholder="e.g. Grand Wedding Feast" style="padding: 0.6rem 0.8rem;">
+                  </div>
+                </div>
+                <div class="form-row" style="margin-bottom: 1rem;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="newEventVenue">Venue / Location</label>
+                    <input type="text" id="newEventVenue" class="form-input" placeholder="e.g. Sengunthar Mahal, Erode" style="padding: 0.6rem 0.8rem;">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="newEventStatus">Status Badge</label>
+                    <select id="newEventStatus" class="form-input" style="padding: 0.6rem 0.8rem; background: #222; color: #fff;">
+                      <option value="Booked">Booked</option>
+                      <option value="Scheduled">Scheduled</option>
+                      <option value="In Preparation">In Preparation</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" id="add-event-btn" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">Add Event to List</button>
+              </div>
+
+              <div class="admin-video-list" id="admin-event-list-container">
+                <!-- Event rows will be injected here dynamically by admin.js -->
+              </div>
+            </div>
+
+            <!-- Tab: Menu Editor -->
+            <div class="tab-content" id="menu-tab">
+              <h3>Menu Editor</h3>
+              <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                Add, edit, or delete menu categories and their items. Changes are saved when you click <strong>Save Preview Changes</strong>.
+              </p>
+
+              <!-- Add New Category -->
+              <div class="admin-add-form" style="margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem; color: var(--gold);"><i class="fa-solid fa-layer-group"></i> Add New Category</h4>
+                <div class="form-row" style="align-items: flex-end;">
+                  <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                    <label class="form-label" for="newCategoryName">Category Name</label>
+                    <input type="text" id="newCategoryName" class="form-input" placeholder="e.g. DRINKS VARIETY" style="padding: 0.6rem 0.9rem;">
+                  </div>
+                  <button type="button" class="btn btn-primary" id="add-category-btn" style="padding: 0.65rem 1.4rem; font-size: 0.85rem; white-space: nowrap;">
+                    <i class="fa-solid fa-plus"></i> Add Category
+                  </button>
+                </div>
+              </div>
+
+              <!-- Category List -->
+              <div id="admin-menu-container">
+                <!-- Menu category blocks injected by admin.js -->
+              </div>
+            </div>
+
+            <!-- Tab: Security (Change password) -->
+            <div class="tab-content" id="security-tab">
+              <h3>Change Administrative Password</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="currPassword">Current Password</label>
+                <input type="password" id="currPassword" class="form-input" placeholder="Verify old password">
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="newPassword">New Password</label>
+                  <input type="password" id="newPassword" class="form-input" placeholder="Create new password">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                  <input type="password" id="confirmPassword" class="form-input" placeholder="Re-type new password">
+                </div>
+              </div>
+              
+              <button type="button" class="btn btn-primary" id="change-pass-btn" style="margin-top: 1rem;">
+                Update Password
+              </button>
+            </div>
+
+            <!-- Tab: Export & Deploy -->
+            <div class="tab-content" id="export-tab">
+              <h3>Cloud Sync &amp; Backup</h3>
+
+              <!-- Firebase Live Sync Status Panel -->
+              <div id="export-firebase-panel" style="margin-bottom:2rem; padding:1.4rem 1.6rem; border-radius:10px; border:1px solid rgba(197,155,39,0.25); background:rgba(197,155,39,0.04);">
+                <h4 style="color:var(--gold); margin-bottom:0.8rem; font-size:1rem;">
+                  <i class="fa-solid fa-cloud"></i> Firebase Real-Time Sync
+                </h4>
+                <div id="export-firebase-status-msg" style="font-size:0.88rem; color:var(--text-gray); line-height:1.7;">
+                  Checking Firebase connection...
+                </div>
+              </div>
+
+              <!-- Firebase Setup Guide (shown when not configured) -->
+              <div id="firebase-setup-guide" style="display:none; margin-bottom:2rem; padding:1.4rem 1.6rem; border-radius:10px; border:1px solid rgba(255,120,120,0.25); background:rgba(255,80,80,0.04);">
+                <h4 style="color:#ff9090; margin-bottom:1rem; font-size:0.95rem;">
+                  <i class="fa-solid fa-circle-exclamation"></i> Firebase Not Configured — Set Up in 5 Minutes
+                </h4>
+                <ol style="padding-left:1.4rem; color:var(--text-gray); font-size:0.86rem; line-height:2;">
+                  <li>Go to <a href="https://console.firebase.google.com" target="_blank" style="color:var(--gold);">console.firebase.google.com</a> → Create a project</li>
+                  <li>Click <strong>&lt;/&gt;</strong> (Web) → Register App → Copy the <code>firebaseConfig</code> object</li>
+                  <li>Go to <strong>Build → Realtime Database</strong> → Create database → Start in <strong>test mode</strong></li>
+                  <li>Open <code>firebase-config.js</code> in your project and paste your copied values</li>
+                  <li>Deploy the updated files to Netlify — sync will be live immediately!</li>
+                </ol>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.35); margin-top:0.8rem;">Until Firebase is set up, use the backup download below to manually update the live site.</p>
+              </div>
+
+              <!-- Backup Download -->
+              <div class="export-panel">
+                <h4 style="color:var(--gold); margin-bottom:0.6rem; font-size:0.9rem;"><i class="fa-solid fa-file-arrow-down"></i> Manual Backup</h4>
+                <p style="color:var(--text-gray); font-size:0.85rem; margin-bottom:1rem;">Download your current configuration as a <code>data.js</code> file. Use this to back up your data, or as a fallback if Firebase is not yet set up.</p>
+                <button type="button" class="btn btn-success" id="export-config-btn" style="padding:0.9rem 2rem; font-size:0.95rem;">
+                  <i class="fa-solid fa-file-arrow-down"></i> Download <strong>data.js</strong> Backup
+                </button>
+              </div>
+
+              <div style="margin-top:2rem; border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem;">
+                <h4 style="font-family:var(--font-heading); color:var(--gold); margin-bottom:0.8rem;">Manual Deploy (without Firebase):</h4>
+                <ol style="padding-left:1.5rem; color:var(--text-gray); font-size:0.88rem; line-height:1.9;">
+                  <li>Download the backup file above.</li>
+                  <li>Replace the old <strong>data.js</strong> in your project folder.</li>
+                  <li>Re-deploy to Netlify (drag-and-drop or git push).</li>
+                </ol>
+              </div>
+            </div>
+
+          </form>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-notify">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-text">Changes saved!</span>
+  </div>
+
+  <!-- Scripts -->
+  <!-- Firebase SDK (compat v9) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-sync.js"></script>
+  <script src="firebase-storage.js"></script>
+  <script src="data.js"></script>
+  <script src="idb.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

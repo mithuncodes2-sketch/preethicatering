@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preethi Catering - Taste with Trend | Premium Catering Services in Erode</title>
+  <!-- Meta Descriptions for SEO -->
+  <meta name="description" content="Preethi Catering is managed by C. Praveen Kumar (B.Sc. Catering & Hotel Management). Over 17 years of experience serving exquisite cuisine and handling events from 1,000 to 10,000 pax in Erode and surrounding areas. Best prices guaranteed.">
+  <meta name="keywords" content="Preethi Catering, Praveen Kumar, Catering Erode, Best Caterers Erode, Wedding Catering Erode, Buffet Services Erode, Coimbatore SNR sons catering">
+  
+  <!-- CSS Link -->
+  <!-- Firebase Loading Overlay Style -->
+  <style>
+    #fb-loading-overlay {
+      position: fixed; inset: 0; z-index: 99999;
+      background: #0a0a0a;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.5s ease;
+    }
+    #fb-loading-overlay.hide { opacity: 0; pointer-events: none; }
+    .fb-spinner {
+      width: 42px; height: 42px;
+      border: 3px solid rgba(212,168,67,0.2);
+      border-top-color: #d4a843;
+      border-radius: 50%;
+      animation: fbSpin 0.8s linear infinite;
+    }
+    @keyframes fbSpin { to { transform: rotate(360deg); } }
+    #fb-loading-overlay p { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-family: sans-serif; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo-link">
+        <img src="logo.png" alt="Preethi Catering Logo" class="logo-img">
+        <div class="logo-text">
+          PREETHI
+          <span>Catering</span>
+        </div>
+      </a>
+      
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why-choose-us">Why Choose Us</a></li>
+          <li><a href="#menu-explorer">Menu List</a></li>
+          <li><a href="#gallery">Videos</a></li>
+          <li><a href="#photo-gallery">Gallery</a></li>
+          <li><a href="#upcoming-events">Events</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <a href="#contact" class="btn-header-contact">Contact</a>
+        <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Background Video -->
+  <section class="hero" id="home">
+    <div class="video-background-container">
+      <video class="video-background" autoplay muted loop playsinline>
+        <source src="videos/sample desgin.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    
+    <div class="hero-centered">
+      <img src="logo.png" alt="Preethi Catering Logo" class="hero-center-logo">
+      <div class="hero-slogan-gold">Taste with Trend</div>
+      <h1 class="hero-title-large">PREETHI CATERING</h1>
+      <p class="hero-desc-centered" id="hero-tagline">
+        Crafting unforgettable culinary journeys with authentic flavors, pristine service, and trendsetting style for grand gatherings.
+      </p>
+      <div class="hero-btns-row">
+        <a href="#gallery" class="btn btn-primary" style="border-radius: 50px;">Watch Our Videos</a>
+        <a href="#contact" class="btn btn-outline" style="border-radius: 50px; border-color: rgba(255,255,255,0.2); color: #fff; background: rgba(0,0,0,0.45);">Contact Us</a>
+      </div>
+    </div>
+
+    <!-- Scroll down mouse icon -->
+    <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+      <span>Scroll Down</span>
+      <div class="mouse-icon">
+        <div class="mouse-scroll-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Stats Bar -->
+  <section class="stats-bar-section">
+    <div class="container">
+      <div class="stats-bar-grid">
+        <div class="stat-bar-item">
+          <div class="stat-bar-num" id="stat-food-exp">0+</div>
+          <div class="stat-bar-text">Years Food Industry Experience</div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="stat-bar-num" id="stat-catering-exp">0+</div>
+          <div class="stat-bar-text">Years Active Catering Service</div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="stat-bar-num" id="stat-capacity">0</div>
+          <div class="stat-bar-text">Max pax Capacity Handling</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="section reveal" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-inner">
+            <div class="about-avatar">PK</div>
+            <div class="about-name" id="about-owner">C. Praveen Kumar</div>
+            <div class="about-degree" id="about-degree">B.Sc. Catering & Hotel Management</div>
+            <div class="about-tag" id="about-college">Coimbatore S.N.R & sons</div>
+            <p class="about-card-desc">"Every event is unique, and food is its soul. We blend culinary art with modern trends to create unforgettable experiences."</p>
+          </div>
+        </div>
+        
+        <div class="about-info">
+          <h3>Meet Our Culinary Mastermind</h3>
+          <p>
+            Managed and run under the expert guidance of C. Praveen Kumar, Preethi Catering brings academic knowledge and field experience together. Graduating in Catering & Hotel Management from the prestigious SNR & Sons College, Coimbatore, he has established Preethi Catering as a premier brand in Erode.
+          </p>
+          <ul class="about-bullets">
+            <li id="about-bullet-exp">17 Years in the Food Industry providing stellar taste quality.</li>
+            <li id="about-bullet-cat">10+ Years in premium wedding and corporate catering service.</li>
+            <li id="about-bullet-team">A skilled team of professional chefs, waiters, and decorators.</li>
+            <li id="about-bullet-manage">Seamless operation and execution from intimate gatherings to grand feasts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="section reveal" id="why-choose-us" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <p class="section-subtitle">We own our assets and manage our team directly. This lets us maintain consistent quality while passing the cost savings directly to you.</p>
+      
+      <div class="why-grid-container">
+        <!-- Row 1: The Core Reasons -->
+        <div class="why-row-1">
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3>Own Buffet Stall Setup</h3>
+            <p>We own premium high-end buffet stalls and decorative items, allowing us to create stunning dining layouts without rental delays.</p>
+          </div>
+          
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-truck"></i>
+            </div>
+            <h3>Own Transport Vehicles</h3>
+            <p>Our fleet of transport vehicles ensures that fresh food and equipment arrive at your venue on time, warm, and perfectly preserved.</p>
+          </div>
+          
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-kitchen-set"></i>
+            </div>
+            <h3>Complete Kitchen Equipment</h3>
+            <p>We own extra cooking and service utensils capable of handling massive events without needing third-party sourcing.</p>
+          </div>
+        </div>
+        
+        <!-- Row 2: Capacity & Pricing -->
+        <div class="why-row-2">
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3>1,000 to 10,000 Guests</h3>
+            <p id="why-team-desc">Having a strong skilled work team to handle functions ranging from 1,000 guests up to massive gatherings of 10,000 guests.</p>
+          </div>
+          
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-tags"></i>
+            </div>
+            <h3>Unbeatable Best Price</h3>
+            <p id="why-price-desc">Since we don't pay rent on stalls, vehicles, or cooking utensils, we pass the cost benefits straight to our clients, ensuring premium services at the best rate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Interactive Menu Explorer Section -->
+  <section class="section reveal" id="menu-explorer">
+    <div class="container">
+      <h2 class="section-title">Preethi Catering Menu List</h2>
+      <p class="section-subtitle">Explore our extensive range of traditional Tamil dishes, starters, desserts, and specialities.</p>
+      
+      <!-- Search Bar -->
+      <div class="menu-search-container">
+        <div class="menu-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="menu-search-input" placeholder="Search for dishes (e.g., காஜு, Biriyani, Dosa, Sweet)...">
+        </div>
+      </div>
+
+      <div class="menu-explorer-layout">
+        <!-- Categories Sidebar / Navigation -->
+        <div class="menu-categories-sidebar">
+          <div class="menu-categories-list" id="menu-categories-container">
+            <!-- Dynamic categories list will be injected here via app.js -->
+          </div>
+        </div>
+
+        <!-- Dishes Grid Display -->
+        <div class="menu-dishes-display">
+          <div class="menu-dishes-header">
+            <h3 id="selected-category-title">Sweet List</h3>
+            <span id="selected-category-count">0 items</span>
+          </div>
+          <div class="menu-dishes-grid" id="menu-dishes-container">
+            <!-- Dynamic dishes will be injected here via app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Gallery Section -->
+  <section class="section reveal" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Experience Our Events</h2>
+      <p class="section-subtitle">Take a look at some of our live wedding banquets, buffet spreads, decoration designs, and catering showcases.</p>
+      
+      <div id="video-grid" class="gallery-grid">
+        <!-- Dynamic video cards will be injected here via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section class="section reveal" id="photo-gallery" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+      <h2 class="section-title">Visual Showcase</h2>
+      <p class="section-subtitle">Browse through our culinary presentations, event decor setups, and professional kitchen team in action.</p>
+      
+      <div id="photo-grid" class="gallery-grid">
+        <!-- Dynamic photo cards will be injected here via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events Section -->
+  <section class="section reveal" id="upcoming-events" style="background: rgba(0,0,0,0.15); border-top: 1px solid rgba(255,255,255,0.02);">
+    <div class="container">
+      <h2 class="section-title">Upcoming Events & Booked Dates</h2>
+      <p class="section-subtitle">Check our availability and scheduled catering services across Erode, Coimbatore, and surrounding regions.</p>
+      
+      <!-- Special Upcoming Event Highlight Widget -->
+      <div class="featured-event-box" style="margin-bottom: 4rem;">
+        <div id="special-upcoming-event-container">
+          <!-- Will be rendered dynamically via app.js -->
+        </div>
+      </div>
+
+      <div id="upcoming-events-grid" class="events-grid">
+        <!-- Dynamic calendar event cards will be injected here via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us Section / Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Block -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Preethi Catering Logo" class="footer-logo-img">
+            <div class="logo-text">
+              PREETHI
+              <span style="color: var(--gold);">Catering</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Bringing elite catering experiences with professional management, skilled staffing, and state-of-the-art buffet logistics since 2016.
+          </p>
+        </div>
+        
+        <!-- Navigation Links Block -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#why-choose-us">Specialities</a></li>
+            <li><a href="#menu-explorer">Menu List</a></li>
+            <li><a href="#gallery">Video Gallery</a></li>
+            <li><a href="#upcoming-events">Upcoming Events</a></li>
+            <li><a href="#contact">Bookings & Inquiry</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact details Block -->
+        <div class="footer-contact" id="contact">
+          <h4 class="footer-title">Contact Information</h4>
+          
+          <!-- Clickable Telephone -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="contact-detail">
+              <span>Mobile Number</span>
+              <p><a href="tel:+919942075561" class="link-phone" id="footer-phone">+91 99420 75561</a></p>
+            </div>
+          </div>
+          
+          <!-- Non-clickable Whatsapp -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.4rem;"></i>
+            </div>
+            <div class="contact-detail">
+              <span>WhatsApp (Text only)</span>
+              <p class="non-clickable" id="footer-whatsapp">+91 80726 64986</p>
+            </div>
+          </div>
+          
+          <!-- Non-clickable Instagram -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-brands fa-instagram" style="color: #e1306c; font-size: 1.4rem;"></i>
+            </div>
+            <div class="contact-detail">
+              <span>Instagram handle</span>
+              <p class="non-clickable" id="footer-instagram">preethi_catering</p>
+            </div>
+          </div>
+          
+          <!-- Address -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="contact-detail">
+              <span>Kitchen & Office Address</span>
+              <p id="footer-address">D.No.-159/3, Periyakaattu Thottam, Palayapalayam, Perundurai Road, Erode-11.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; <span id="current-year">2026</span> Preethi Catering. All Rights Reserved. | This website was designed and developed by <a href="https://mithun.in" target="_blank" rel="noopener noreferrer" class="mithun-credit">MITHUN N</a>
+        </p>
+        
+        <!-- Double-click on this badge redirects to admin panel -->
+        <div class="fssai-badge" id="fssai-badge-btn" title="Double click to access settings">
+          FSSAI Lic No: <span id="footer-fssai">12424007000969</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Premium Video Modal Player -->
+  <div class="video-modal" id="video-modal">
+    <div class="video-modal-close" id="modal-close">&times;</div>
+    <div class="video-modal-content">
+      <video class="video-modal-player" id="modal-player" controls autoplay playsinline></video>
+      <div class="video-modal-info">
+        <h3 class="video-modal-title" id="modal-title">Event Video</h3>
+        <p class="video-modal-desc" id="modal-desc">Preethi Catering Live Work</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Image Lightbox Modal -->
+  <div class="video-modal" id="image-modal">
+    <div class="video-modal-close" id="image-modal-close">&times;</div>
+    <div class="video-modal-content" style="max-width: 800px;">
+      <img src="" class="video-modal-player" id="modal-image" style="object-fit: contain; background: #000; display: block; aspect-ratio: auto; max-height: 80vh;">
+      <div class="video-modal-info">
+        <h3 class="video-modal-title" id="image-modal-title">Event Photo</h3>
+        <p class="video-modal-desc" id="image-modal-desc">Preethi Catering Live Work</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay (hidden once Firebase loads) -->
+  <div id="fb-loading-overlay">
+    <div class="fb-spinner"></div>
+    <p>Loading Preethi Catering...</p>
+  </div>
+
+  <!-- Firebase SDK (compat v9) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <!-- Javascript Logic -->
+  <script src="firebase-config.js"></script>
+  <script src="firebase-sync.js"></script>
+  <script src="data.js"></script>
+  <script src="idb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

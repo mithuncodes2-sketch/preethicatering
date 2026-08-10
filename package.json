@@ -1,0 +1,16 @@
+{
+  "name": "preethi-catering",
+  "version": "1.0.0",
+  "description": "Preethi Catering - Taste with Trend | Premium Catering Services Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo 'Static site ready for hosting'"
+  },
+  "keywords": [
+    "catering",
+    "preethi-catering"
+  ],
+  "author": "Preethi Catering",
+  "license": "ISC"
+}
